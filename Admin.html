@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include('Css'); ?>
+  <style>
+    .login { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .login .art { background: var(--yellow); position: relative; overflow: hidden; border-right: 3px solid var(--ink); }
+    .login .art i { position: absolute; display: block; }
+    .login form { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 40px; max-width: 480px; }
+    .login h1 { font-size: 56px; }
+    header { background: var(--ink); color: #fff; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+    header h1 { font-size: 26px; display: flex; align-items: center; gap: 12px; }
+    header .btn.line { color: #fff; border-color: #fff; } header .btn.line:hover { background: #fff; color: var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); border: 3px solid var(--ink); margin-top: 22px; background: #fff; }
+    .stats div { padding: 14px 18px; position: relative; }
+    .stats div + div { border-left: 3px solid var(--ink); }
+    .stats b { display: block; font-family: "League Spartan"; font-weight: 900; font-size: 42px; line-height: 1; }
+    .stats small { font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+    .stats div::after { content: ''; position: absolute; right: 12px; top: 12px; width: 14px; height: 14px; }
+    .stats div:nth-child(1)::after { background: var(--red); border-radius: 50%; } .stats div:nth-child(2)::after { background: var(--blue); }
+    .stats div:nth-child(3)::after { background: var(--yellow); } .stats div:nth-child(4)::after { background: var(--ink); border-radius: 50%; } .stats div:nth-child(5)::after { background: var(--red); }
+    nav.tabs { display: flex; border: 3px solid var(--ink); border-top: 0; background: #fff; overflow-x: auto; }
+    nav.tabs button { border: 0; border-right: 3px solid var(--ink); background: #fff; padding: 12px 20px; font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+    nav.tabs button.on { background: var(--red); color: #fff; }
+    .pane { display: none; padding: 22px 0 50px; }
+    .pane.on { display: block; }
+    .tool { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+
+    /* Kanban */
+    .board { display: grid; grid-template-columns: repeat(6, minmax(196px, 1fr)); gap: 0; border: 3px solid var(--ink); overflow-x: auto; background: #fff; }
+    .col { border-right: 3px solid var(--ink); min-height: 380px; display: flex; flex-direction: column; min-width: 196px; }
+    .more { border: 2px dashed var(--ink); background: transparent; padding: 8px; font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+    .col:last-child { border-right: 0; background: #ece7db; }
+    .col h3 { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 3px solid var(--ink); font-size: 18px; }
+    .col h3 b { font-family: "League Spartan"; background: var(--ink); color: #fff; padding: 0 8px; font-size: 15px; }
+    .col:nth-child(1) h3 { background: var(--card); } .col:nth-child(2) h3 { background: #fbe7a6; } .col:nth-child(3) h3 { background: #c9d6ef; }
+    .col:nth-child(4) h3 { background: #f4c4c1; } .col:nth-child(5) h3 { background: var(--yellow); }
+    .col .list { padding: 10px; display: grid; gap: 10px; align-content: start; }
+    .cd { border: 2px solid var(--ink); background: var(--card); padding: 10px 12px; cursor: pointer; display: grid; gap: 4px; position: relative; }
+    .cd:hover { background: #fff; outline: 3px solid var(--blue); outline-offset: -3px; }
+    .cd .n { font-weight: 700; font-size: 15px; padding-right: 44px; line-height: 1.2; }
+    .cd .m { font-size: 13px; color: var(--muted); }
+    .cd .sk { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "League Spartan"; font-weight: 800; font-size: 14px; color: #fff; }
+    .cd .f { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .stars { display: inline-flex; gap: 1px; }
+    .stars .ico { width: 14px; height: 14px; }
+    .stars .on { color: var(--red); stroke-width: 2.6; }
+    .stars .off { color: var(--soft); }
+
+    /* Detail */
+    .dgrid { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); }
+    .dgrid div { padding: 8px 12px; border-bottom: 2px solid var(--ink); }
+    .dgrid div:nth-child(odd) { border-right: 2px solid var(--ink); }
+    .dgrid small { display: block; font-family: "League Spartan"; text-transform: uppercase; font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+    .qa { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--soft); }
+    .rate { display: flex; gap: 4px; }
+    .rate button { border: 2px solid var(--ink); background: #fff; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .rate button.on { background: var(--red); color: #fff; border-color: var(--red); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Lowongan & agenda */
+    .lrow { display: grid; grid-template-columns: 40px 1.5fr 1fr 120px 180px auto; gap: 14px; align-items: center; padding: 16px; border: 3px solid var(--ink); border-bottom: 0; background: #fff; }
+    .lrow:last-child { border-bottom: 3px solid var(--ink); }
+    .lrow h3 { font-size: 22px; }
+    .meter { height: 12px; border: 2px solid var(--ink); background: #fff; margin-top: 4px; }
+    .meter i { display: block; height: 100%; background: var(--blue); }
+    .agenda { display: grid; gap: 0; border: 3px solid var(--ink); background: #fff; }
+    .ag { display: grid; grid-template-columns: 170px 1fr 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-bottom: 2px solid var(--ink); }
+    .ag:last-child { border-bottom: 0; }
+    .ag .w { font-family: "League Spartan"; font-weight: 800; font-size: 20px; line-height: 1.1; }
+
+    /* Laporan */
+    .lap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+    .box { border: 3px solid var(--ink); background: #fff; padding: 20px; }
+    .box h3 { font-size: 22px; margin-bottom: 14px; }
+    .fun { display: grid; gap: 8px; }
+    .fun div { display: grid; grid-template-columns: 110px 1fr 50px; gap: 10px; align-items: center; font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; font-size: 14px; }
+    .fun i { display: block; height: 30px; }
+    .fun div:nth-child(1) i { background: var(--ink); } .fun div:nth-child(2) i { background: var(--blue); } .fun div:nth-child(3) i { background: var(--red); } .fun div:nth-child(4) i { background: var(--yellow); } .fun div:nth-child(5) i { background: var(--green); }
+    .wk { display: flex; align-items: flex-end; gap: 6px; height: 160px; border-bottom: 3px solid var(--ink); }
+    .wk div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: 12px; font-weight: 700; }
+    .wk i { display: block; width: 100%; background: var(--blue); }
+    .wk div:nth-child(even) i { background: var(--red); }
+    .tr { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--soft); }
+    .kpi { display: grid; grid-template-columns: 1fr 1fr 1fr; border: 3px solid var(--ink); margin-bottom: 24px; background: #fff; }
+    .kpi div { padding: 14px 18px; } .kpi div + div { border-left: 3px solid var(--ink); }
+    .kpi b { display: block; font-family: "League Spartan"; font-weight: 900; font-size: 36px; }
+    .kpi small { font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+    @media (max-width: 1000px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stats div { border-left: 0 !important; border-bottom: 3px solid var(--ink); }
+      .stats div:nth-child(odd) { border-right: 3px solid var(--ink); }
+      .lap, .dgrid { grid-template-columns: 1fr; }
+      .dgrid div:nth-child(odd) { border-right: 0; }
+      .lrow { grid-template-columns: 30px 1fr auto; }
+      .lrow .x { grid-column: 2 / -1; }
+      .ag { grid-template-columns: 1fr; gap: 4px; }
+      .login { grid-template-columns: 1fr; }
+      .login .art { height: 160px; border-right: 0; border-bottom: 3px solid var(--ink); }
+    }
+    @media (max-width: 600px) { .board { grid-template-columns: repeat(6, 240px); } .kpi { grid-template-columns: 1fr; } .kpi div + div { border-left: 0; border-top: 3px solid var(--ink); } .login h1 { font-size: 42px; } }
+  </style>
+</head>
+<body>
+  <div id="vLogin" class="login">
+    <div class="art"><i style="width:340px;height:340px;border-radius:50%;background:var(--red);left:-60px;top:12%"></i><i style="width:220px;height:220px;background:var(--blue);right:12%;bottom:10%"></i><i style="left:0;right:0;top:58%;height:12px;background:var(--ink)"></i><i style="top:0;bottom:0;left:62%;width:12px;background:var(--ink)"></i></div>
+    <form id="fLogin">
+      <h1>Panel<br>HR</h1>
+      <div class="muted">Kelola pelamar, jadwal interview, dan lowongan.</div>
+      <label class="field"><span>Password</span><input class="input" type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn r" id="btnLogin">Masuk</button>
+    </form>
+  </div>
+
+  <div id="vApp" hidden>
+    <header><div class="wrap">
+      <h1><span style="display:flex;gap:4px;align-items:flex-end"><i class="shape c" style="width:16px;height:16px"></i><i class="shape s" style="width:16px;height:16px;background:#fff"></i><i class="shape t"></i></span><span id="judul"></span></h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn line sm" href="<?= urlApp ?>" target="_blank">Halaman karier</a><button class="btn line sm" id="btnKeluar">Keluar</button></div>
+    </div></header>
+    <div class="wrap">
+      <div class="stats" id="stats"></div>
+      <nav class="tabs" id="tabs">
+        <button data-t="kanban" class="on">Papan pelamar</button>
+        <button data-t="agenda">Agenda interview</button>
+        <button data-t="low">Lowongan</button>
+        <button data-t="lap">Laporan</button>
+      </nav>
+
+      <section class="pane on" id="p-kanban">
+        <div class="tool">
+          <label class="field" style="min-width:260px"><span>Lowongan</span><select class="input" id="fLow"></select></label>
+          <label class="field" style="flex:1;min-width:220px"><span>Cari nama / kota</span><input class="input" id="fCari"></label>
+          <label class="field" style="width:180px"><span>Skor minimal</span><select class="input" id="fSkor"><option value="0">Semua</option><option value="60">60+</option><option value="80">80+</option></select></label>
+          <button class="btn line" id="btnCsv"><span id="icDl"></span>CSV</button>
+        </div>
+        <div class="board" id="board"></div>
+      </section>
+
+      <section class="pane" id="p-agenda"><div class="agenda" id="agenda"></div></section>
+      <section class="pane" id="p-low"><div id="lowList"></div><p class="muted" style="margin-top:14px">Tambah atau ubah lowongan langsung di sheet <b>Lowongan</b>. Format pertanyaan: <code>Pertanyaan?|YA</code> dipisah titik koma; jawaban wajib YA/TIDAK, kosongkan jika bebas.</p></section>
+      <section class="pane" id="p-lap">
+        <div class="tool"><label class="field" style="min-width:260px"><span>Lowongan</span><select class="input" id="lLow"></select></label></div>
+        <div id="lap"></div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="dPel">
+    <div class="dhead"><h3 id="dpJudul">Pelamar</h3><button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup"></button></div>
+    <div class="dbody" id="dpBody"></div>
+  </dialog>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    var TOKEN = null, H = null, P = null, SEMUA_TOLAK = false;
+    try { TOKEN = sessionStorage.getItem('tok_hr'); } catch (e) {}
+    $$('dialog .dhead button').forEach(function (b) { b.innerHTML = IK.x; });
+    $('#icDl').innerHTML = IK.dl;
+
+    $('#fLogin').addEventListener('submit', function (e) {
+      e.preventDefault(); var b = $('#btnLogin'); b.disabled = true;
+      rpc('masukAdmin', e.target.password.value).then(function (t) { TOKEN = t; try { sessionStorage.setItem('tok_hr', t); } catch (x) {} return muat(); })
+        .catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+    });
+    $('#btnKeluar').onclick = function () { try { sessionStorage.removeItem('tok_hr'); } catch (x) {} location.reload(); };
+    function gagal(e) { toast(e.message, true); if (/Sesi/.test(e.message)) { $('#vApp').hidden = true; $('#vLogin').hidden = false; } }
+
+    function muat() {
+      return rpc('getHR', TOKEN).then(function (d) {
+        H = d; $('#vLogin').hidden = true; $('#vApp').hidden = false; $('#judul').textContent = d.perusahaan;
+        $('#stats').innerHTML = '<div><b>' + d.angka.pelamar + '</b><small>total pelamar</small></div><div><b>' + d.angka.minggu + '</b><small>masuk 7 hari ini</small></div><div><b>' + d.angka.interview + '</b><small>interview mendatang</small></div><div><b>' + d.angka.diterima + '</b><small>diterima</small></div><div><b>' + d.angka.buka + '</b><small>lowongan dibuka</small></div>';
+        var opsi = '<option value="">Semua lowongan</option>' + d.lowongan.map(function (l) { return '<option value="' + esc(l.kode) + '">' + esc(l.posisi) + ' (' + l.n + ')</option>'; }).join('');
+        ['#fLow', '#lLow'].forEach(function (s) { var v = $(s).value; $(s).innerHTML = opsi; $(s).value = v; });
+        papan(); agenda(); lowongan();
+      }).catch(gagal);
+    }
+
+    function warnaSkor(s) { return s >= 80 ? 'var(--green)' : s >= 60 ? 'var(--blue)' : s > 0 ? 'var(--yellow);color:var(--ink)' : 'var(--red)'; }
+    function bintang(r) { var h = '<span class="stars">'; for (var i = 1; i <= 5; i++) h += IK.star.replace('class="ico"', 'class="ico ' + (i <= r ? 'on' : 'off') + '"'); return h + '</span>'; }
+    function papan() {
+      var k = $('#fLow').value, q = $('#fCari').value.toLowerCase(), min = +$('#fSkor').value;
+      var rows = H.pelamar.filter(function (p) { return (!k || p.low === k) && p.skor >= min && (!q || (p.nama + ' ' + p.kota).toLowerCase().indexOf(q) >= 0); });
+      var nmLow = {}; H.lowongan.forEach(function (l) { nmLow[l.kode] = l.posisi; });
+      $('#board').innerHTML = H.tahap.concat(['Ditolak']).map(function (t) {
+        var list = rows.filter(function (p) { return p.tahap === t; }), total = list.length;
+        if (t === 'Ditolak' && !SEMUA_TOLAK) list = list.slice(0, 6);
+        return '<div class="col"><h3>' + t + '<b>' + total + '</b></h3><div class="list">' + list.map(function (p) {
+          return '<div class="cd" data-id="' + esc(p.id) + '"><span class="sk" style="background:' + warnaSkor(p.skor) + '">' + p.skor + '</span><div class="n">' + esc(p.nama) + '</div>' +
+            '<div class="m">' + (k ? '' : esc(nmLow[p.low] || p.low) + ' &middot; ') + esc(p.pendidikan) + ', ' + String(p.pengalaman).replace('.', ',') + ' th &middot; ' + esc(p.kota) + '</div>' +
+            '<div class="f">' + bintang(p.rating) + (p.jadwal && t === 'Interview' ? '<span class="tag y">' + esc(tglHari(p.jadwal.slice(0, 16)).replace(/^\w+, /, '')) + '</span>' : '<span class="m">' + esc(tgl(p.masuk)) + '</span>') + '</div></div>';
+        }).join('') + (total > list.length ? '<button class="more" id="btnMore">+ ' + (total - list.length) + ' lainnya</button>' : '') + '</div></div>';
+      }).join('');
+      var m = $('#btnMore'); if (m) m.onclick = function (e) { e.stopPropagation(); SEMUA_TOLAK = true; papan(); };
+    }
+    $('#fLow').onchange = papan; $('#fCari').oninput = papan; $('#fSkor').onchange = papan;
+    $('#board').addEventListener('click', function (e) { var c = e.target.closest('.cd'); if (c) buka(c.dataset.id); });
+    $('#btnCsv').onclick = function () {
+      rpc('eksporPelamar', TOKEN, $('#fLow').value).then(function (csv) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' })); a.download = 'pelamar-' + ($('#fLow').value || 'semua') + '.csv'; a.click();
+      }).catch(gagal);
+    };
+
+    function waTpl(p, jenis) {
+      var halo = 'Halo ' + p.nama + ', ini tim HR ' + H.perusahaan + '. ';
+      var t = jenis === 'undang' ? halo + 'Terima kasih sudah melamar posisi ' + p.posisi + '. Kami ingin mengundang kamu interview pada ' + (p.jadwal ? tglHari(p.jadwal.slice(0, 16)) + (p.jadwal.split('|')[1] ? ' di' + p.jadwal.split('|')[1] : '') : '[tanggal & jam]') + '. Mohon konfirmasi kehadiran ya.'
+        : jenis === 'tawar' ? halo + 'Selamat! Kami ingin menawarkan posisi ' + p.posisi + ' kepada kamu. Detail penawaran akan kami kirim lewat email ' + p.email + '.'
+        : halo + 'Terima kasih atas waktu dan minatmu pada posisi ' + p.posisi + '. Setelah pertimbangan, kami belum bisa melanjutkan lamaranmu kali ini. Semoga sukses dan jangan ragu melamar lagi di lowongan berikutnya.';
+      return 'https://wa.me/' + p.hp + '?text=' + encodeURIComponent(t);
+    }
+
+    function buka(id) {
+      rpc('getPelamar', TOKEN, id).then(function (p) {
+        P = p;
+        var idx = H.tahap.indexOf(p.tahap), next = H.tahap[idx + 1], final = p.tahap === 'Diterima' || p.tahap === 'Ditolak';
+        $('#dpJudul').textContent = p.nama;
+        var sy = p.syarat || {};
+        $('#dpBody').innerHTML = '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="tag k">' + esc(p.posisi) + '</span><span class="tag ' + (p.tahap === 'Ditolak' ? 'r' : p.tahap === 'Diterima' ? 'g' : 'b') + '">' + esc(p.tahap) + '</span><span class="tag" style="background:' + warnaSkor(p.skor) + ';color:#fff;border-color:transparent">skor ' + p.skor + '</span><span class="muted">' + esc(p.id) + ' &middot; melamar ' + esc(tgl(p.masuk)) + '</span></div>' +
+          '<div class="dgrid"><div><small>Email</small><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></div><div><small>WhatsApp</small><a target="_blank" href="https://wa.me/' + esc(p.hp) + '">' + esc(p.hp) + '</a></div>' +
+          '<div><small>Pendidikan (min. ' + esc(sy.pendidikan || '-') + ')</small>' + esc(p.pendidikan) + '</div><div><small>Pengalaman (min. ' + (sy.pengalaman || 0) + ' th)</small>' + String(p.pengalaman).replace('.', ',') + ' tahun</div>' +
+          '<div><small>Ekspektasi gaji</small>' + (p.gaji ? rupiah(p.gaji) : '-') + (sy.gajiMax && p.gaji > sy.gajiMax ? ' <span class="tag r">di atas budget</span>' : '') + '</div><div><small>Kota / sumber</small>' + esc(p.kota) + ' &middot; ' + esc(p.sumber) + '</div>' +
+          '<div><small>CV</small><a target="_blank" rel="noopener noreferrer" href="' + esc(p.cv) + '">Buka CV</a></div><div><small>Portofolio</small>' + (p.porto ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(p.porto) + '">Buka portofolio</a>' : '-') + '</div></div>' +
+          (p.qa.length ? '<div><b class="sp" style="text-transform:uppercase">Pertanyaan screening</b>' + p.qa.map(function (q) { var ok = !q.wajib || q.jawab === q.wajib; return '<div class="qa"><span>' + esc(q.tanya) + '</span><span class="tag ' + (ok ? 'g' : 'r') + '">' + esc(q.jawab) + '</span></div>'; }).join('') + '</div>' : '') +
+          '<div><b class="sp" style="text-transform:uppercase">Motivasi</b><p style="white-space:pre-line;margin:6px 0 0">' + esc(p.motivasi) + '</p></div>' +
+          '<div style="display:grid;gap:10px"><b class="sp" style="text-transform:uppercase">Penilaian HR</b><div class="rate" id="rate">' + [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" data-r="' + i + '" class="' + (i <= p.rating ? 'on' : '') + '">' + IK.star + '</button>'; }).join('') + '</div>' +
+          '<textarea class="input" id="catatan" placeholder="Catatan internal (tidak terlihat pelamar)" style="min-height:80px">' + esc(p.catatan) + '</textarea><div><button class="btn sm" id="btnNilai">Simpan penilaian</button></div></div>' +
+          (p.tahap === 'Interview' ? '<div style="display:grid;gap:10px"><b class="sp" style="text-transform:uppercase">Jadwal interview</b><div class="grid2"><input class="input" type="date" id="jTgl" value="' + esc(p.jadwal.slice(0, 10)) + '"><input class="input" type="time" id="jJam" step="900" value="' + esc(p.jadwal.slice(11, 16)) + '"></div><input class="input" id="jTempat" placeholder="Lokasi atau link Google Meet" value="' + esc((p.jadwal.split('|')[1] || '').trim()) + '"><div><button class="btn b sm" id="btnJadwal">' + IK.cal + 'Simpan jadwal</button></div></div>' : '') +
+          '<div class="actions">' + (!final && next ? '<button class="btn r" data-tahap="' + next + '">Lanjut ke ' + next + IK.arrow + '</button>' : '') + (!final ? '<button class="btn line" data-tahap="Ditolak">Tolak</button>' : '') +
+          (p.tahap === 'Interview' ? '<a class="btn y" target="_blank" href="' + waTpl(p, 'undang') + '">' + IK.msg + 'Undang via WA</a>' : '') +
+          (p.tahap === 'Penawaran' ? '<a class="btn y" target="_blank" href="' + waTpl(p, 'tawar') + '">' + IK.msg + 'Kabari penawaran</a>' : '') +
+          (p.tahap === 'Ditolak' ? '<a class="btn line" target="_blank" href="' + waTpl(p, 'tolak') + '">' + IK.msg + 'Kirim kabar sopan</a>' : '') + '</div>' +
+          '<div class="muted" style="font-size:13px">' + p.riwayat.split('|').map(function (s) { var a = s.split('@'); return esc(a[0]) + ' ' + esc(a[1]); }).join(' &rarr; ') + '</div>';
+        var rating = p.rating;
+        $$('#rate button').forEach(function (b) { b.onclick = function () { rating = +b.dataset.r; $$('#rate button').forEach(function (x) { x.classList.toggle('on', +x.dataset.r <= rating); }); }; });
+        $('#btnNilai').onclick = function () { rpc('setNilai', TOKEN, p.id, rating, $('#catatan').value).then(function () { toast('Penilaian disimpan.'); muat(); }).catch(gagal); };
+        var bj = $('#btnJadwal'); if (bj) bj.onclick = function () {
+          rpc('setJadwal', TOKEN, p.id, $('#jTgl').value + ' ' + ($('#jJam').value || '09:00'), $('#jTempat').value).then(function () { toast('Jadwal disimpan. Kirim undangan lewat WA.'); muat(); buka(p.id); }).catch(gagal);
+        };
+        $$('[data-tahap]', $('#dpBody')).forEach(function (b) { b.onclick = function () {
+          if (b.dataset.tahap === 'Ditolak' && !confirm('Tolak lamaran ' + p.nama + '?')) return;
+          b.disabled = true;
+          rpc('setTahap', TOKEN, p.id, b.dataset.tahap).then(function (r) { toast(p.nama + ': ' + r.tahap + (r.lowonganDitutup ? '. Kuota terpenuhi, lowongan otomatis ditutup.' : '.')); muat(); buka(p.id); }).catch(gagal).then(function () { b.disabled = false; });
+        }; });
+        if (!$('#dPel').open) $('#dPel').showModal();
+      }).catch(gagal);
+    }
+
+    function agenda() {
+      $('#agenda').innerHTML = H.agenda.length ? H.agenda.map(function (p) {
+        var low = H.lowongan.filter(function (l) { return l.kode === p.low; })[0] || {};
+        return '<div class="ag"><div class="w">' + esc(tglHari(p.jadwal.slice(0, 16))) + '</div><div><b>' + esc(p.nama) + '</b><br><span class="muted">' + esc(low.posisi || p.low) + '</span></div><div>' + esc((p.jadwal.split('|')[1] || '').trim() || '-') + '</div><div><button class="btn sm" data-buka="' + esc(p.id) + '">Detail</button></div></div>';
+      }).join('') : '<div class="ag"><span class="muted">Belum ada interview terjadwal.</span></div>';
+    }
+    $('#agenda').addEventListener('click', function (e) { var b = e.target.closest('[data-buka]'); if (b) buka(b.dataset.buka); });
+
+    function lowongan() {
+      $('#lowList').innerHTML = H.lowongan.map(function (l, i) {
+        var sisa = sisaHari(H.hariIni, l.deadline);
+        return '<div class="lrow"><span>' + bentuk(i, 24) + '</span><div><h3>' + esc(l.posisi) + '</h3><span class="muted">' + esc(l.kode) + ' &middot; ' + esc(l.divisi) + ' &middot; ' + esc(l.tipe) + '</span></div>' +
+          '<div class="x">' + l.n + ' pelamar, ' + l.aktif + ' aktif<div class="meter"><i style="width:' + Math.min(100, l.diterima / l.kuota * 100) + '%"></i></div><span class="muted" style="font-size:13px">' + l.diterima + ' / ' + l.kuota + ' diterima</span></div>' +
+          '<div class="x">' + (sisa == null ? 'tanpa deadline' : sisa < 0 ? '<span class="tag r">lewat deadline</span>' : 'sisa ' + sisa + ' hari') + '</div>' +
+          '<div class="x">' + (l.buka ? '<span class="tag g">dibuka</span>' : '<span class="tag">ditutup</span>') + '</div>' +
+          '<div class="x"><button class="btn sm ' + (l.statusSheet === 'Buka' ? 'line' : 'b') + '" data-low="' + esc(l.kode) + '" data-buka="' + (l.statusSheet === 'Buka' ? '0' : '1') + '">' + (l.statusSheet === 'Buka' ? 'Tutup' : 'Buka') + '</button></div></div>';
+      }).join('');
+    }
+    $('#lowList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-low]'); if (!b) return;
+      rpc('setStatusLowongan', TOKEN, b.dataset.low, b.dataset.buka === '1').then(function (r) { toast('Lowongan ' + (r.buka ? 'dibuka' : 'ditutup') + '.'); muat(); }).catch(gagal);
+    });
+
+    function laporan() {
+      rpc('getLaporan', TOKEN, $('#lLow').value).then(function (L) {
+        var mx = Math.max(1, L.funnel[0].n), mw = Math.max.apply(null, L.mingguan.map(function (w) { return w.n; }).concat([1]));
+        $('#lap').innerHTML = '<div class="kpi"><div><b>' + L.timeToHire + ' hari</b><small>rata-rata waktu sampai diterima</small></div><div><b>' + L.rataSkor + '</b><small>rata-rata skor pelamar</small></div><div><b>' + L.ditolak + '</b><small>lamaran ditolak</small></div></div>' +
+          '<div class="lap"><div class="box"><h3>Corong seleksi</h3><div class="fun">' + L.funnel.map(function (f) { return '<div><span>' + f.tahap + '</span><i style="width:' + Math.max(2, f.n / mx * 100) + '%"></i><span>' + f.n + '</span></div>'; }).join('') + '</div>' +
+          '<h3 style="margin-top:26px">Pelamar per minggu</h3><div class="wk">' + L.mingguan.map(function (w) { return '<div><span>' + w.n + '</span><i style="height:' + Math.max(2, w.n / mw * 85) + '%"></i></div>'; }).join('') + '</div><div style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px"><span>' + esc(tgl(L.mingguan[0].dari)) + '</span><span>minggu ini</span></div></div>' +
+          '<div class="box"><h3>Sumber pelamar</h3>' + L.sumber.map(function (s) { return '<div class="tr"><span>' + esc(s.sumber) + ' <span class="muted">(' + s.lanjut + ' sampai interview)</span></span><b>' + s.n + '</b></div>'; }).join('') +
+          '<h3 style="margin-top:22px">Pendidikan</h3>' + L.pendidikan.map(function (p) { return '<div class="tr"><span>' + esc(p.pendidikan) + '</span><b>' + p.n + '</b></div>'; }).join('') + '</div></div>';
+      }).catch(gagal);
+    }
+    $('#lLow').onchange = laporan;
+
+    $('#tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.t); });
+      if (b.dataset.t === 'lap') laporan();
+    });
+
+    if (TOKEN) muat();
+  </script>
+</body>
+</html>

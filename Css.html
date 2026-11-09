@@ -1,0 +1,90 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f1ede3; --card: #fbf9f4; --ink: #111111; --muted: #5f5b52; --soft: #d9d3c5;
+    --red: #d6261f; --blue: #1d4ea3; --yellow: #f2b705; --green: #2f7d4f;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { font-family: "Instrument Sans", system-ui, sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3 { font-family: "League Spartan", sans-serif; font-weight: 800; margin: 0; line-height: .95; letter-spacing: -0.01em; text-transform: uppercase; }
+  .sp { font-family: "League Spartan", sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 0 16px; }
+  .muted { color: var(--muted); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 3px solid var(--ink); background: var(--ink); color: #fff; font-family: "League Spartan"; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; border-radius: 0; }
+  .btn:hover { background: var(--blue); border-color: var(--blue); }
+  .btn.r { background: var(--red); border-color: var(--red); } .btn.r:hover { background: var(--ink); border-color: var(--ink); }
+  .btn.y { background: var(--yellow); border-color: var(--ink); color: var(--ink); } .btn.y:hover { background: var(--ink); color: var(--yellow); }
+  .btn.b { background: var(--blue); border-color: var(--blue); } .btn.b:hover { background: var(--ink); border-color: var(--ink); }
+  .btn.line { background: transparent; color: var(--ink); } .btn.line:hover { background: var(--ink); color: #fff; }
+  .btn.sm { min-height: 36px; padding: 0 12px; font-size: 13px; border-width: 2px; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; flex-shrink: 0; }
+
+  .input { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--ink); background: #fff; font-size: 16px; border-radius: 0; outline: none; }
+  .input:focus { border-color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
+  textarea.input { min-height: 120px; resize: vertical; }
+  .field { display: block; }
+  .field > span { display: block; font-family: "League Spartan"; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .grid2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+
+  /* Bentuk dasar Bauhaus */
+  .shape { display: inline-block; flex-shrink: 0; }
+  .shape.c { border-radius: 50%; background: var(--red); }
+  .shape.s { background: var(--blue); }
+  .shape.t { width: 0 !important; height: 0 !important; background: none !important; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 14px solid var(--yellow); }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 2px solid var(--ink); font-family: "League Spartan"; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; background: #fff; }
+  .tag.k { background: var(--ink); color: #fff; } .tag.r { background: var(--red); color: #fff; border-color: var(--red); } .tag.y { background: var(--yellow); } .tag.b { background: var(--blue); color: #fff; border-color: var(--blue); } .tag.g { background: var(--green); color: #fff; border-color: var(--green); }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 99; background: var(--ink); color: #fff; border-left: 10px solid var(--yellow); padding: 14px 18px; font-weight: 600; display: none; max-width: calc(100% - 32px); }
+  .toast.err { border-left-color: var(--red); }
+  dialog { border: 3px solid var(--ink); border-radius: 0; padding: 0; width: min(760px, calc(100% - 24px)); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(17, 17, 17, .65); }
+  .dhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; background: var(--ink); color: #fff; }
+  .dhead h3 { font-size: 22px; }
+  .dhead button { background: var(--red); border: 0; color: #fff; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; padding: 0; }
+  .dbody { padding: 20px; display: grid; gap: 16px; max-height: 80vh; overflow-y: auto; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+<script>
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(msg, err) { var t = $('#toast'); if (!t) return; t.textContent = msg; t.className = 'toast' + (err ? ' err' : ''); t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 4500); }
+  function rpc(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (ok, no) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(no); r[fn].apply(r, a); }); }
+  function rupiah(n) { return 'Rp' + Math.round(Number(n || 0)).toLocaleString('id-ID'); }
+  function juta(n) { return (Math.round(n / 100000) / 10).toString().replace('.', ',') + ' jt'; }
+  var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], HARI_P = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  function tgl(t) { if (!t) return '-'; var p = t.slice(0, 10).split('-'); return +p[2] + ' ' + BULAN[+p[1] - 1] + ' ' + p[0]; }
+  function tglHari(t) { if (!t) return '-'; var p = t.slice(0, 10).split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return HARI_P[d.getDay()] + ', ' + +p[2] + ' ' + BULAN[+p[1] - 1] + (t.length > 10 ? ', ' + t.slice(11, 16) : ''); }
+  function sisaHari(dari, ke) { if (!ke) return null; var a = dari.split('-'), b = ke.split('-'); return Math.round((new Date(+b[0], +b[1] - 1, +b[2]) - new Date(+a[0], +a[1] - 1, +a[2])) / 86400000); }
+  /** Setiap divisi mendapat satu bentuk dasar: lingkaran, persegi, segitiga, bergantian warna. */
+  function bentuk(i, ukuran) {
+    var u = ukuran || 16, jenis = ['c', 's', 't'][i % 3], warna = ['var(--red)', 'var(--blue)', 'var(--yellow)', 'var(--ink)'][Math.floor(i / 3) % 4];
+    if (jenis === 't') return '<i class="shape t" style="border-left-width:' + u / 2 + 'px;border-right-width:' + u / 2 + 'px;border-bottom:' + Math.round(u * .87) + 'px solid ' + (warna === 'var(--yellow)' ? 'var(--ink)' : 'var(--yellow)') + '"></i>';
+    return '<i class="shape ' + jenis + '" style="width:' + u + 'px;height:' + u + 'px;background:' + warna + '"></i>';
+  }
+  // Ikon garis (gaya Lucide)
+  var IK = {
+    pin: '<svg class="ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    brief: '<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    clock: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    wallet: '<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14"/><path d="M2 10h20M16 15h2"/></svg>',
+    arrow: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+    x: '<svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    check: '<svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+    msg: '<svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    link: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+    star: '<svg class="ico" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>',
+    cal: '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    search: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    dl: '<svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+    mail: '<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16"/><path d="m22 7-10 6L2 7"/></svg>'
+  };
+</script>

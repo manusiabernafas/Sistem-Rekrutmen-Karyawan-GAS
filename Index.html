@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include('Css'); ?>
+  <style>
+    nav.top { border-bottom: 3px solid var(--ink); background: var(--card); }
+    nav.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: "League Spartan"; font-weight: 800; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; }
+    .brand .m { display: flex; gap: 3px; align-items: flex-end; }
+    nav.top .links { display: flex; gap: 22px; font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; font-size: 14px; }
+    nav.top .links a { color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
+    nav.top .links a:hover { border-bottom-color: var(--red); }
+    .hero { border-bottom: 3px solid var(--ink); }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; min-height: 460px; }
+    .hero .txt { padding: 56px 40px 50px 0; border-right: 3px solid var(--ink); display: flex; flex-direction: column; justify-content: center; }
+    .hero .eyebrow { font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; color: var(--red); font-size: 14px; }
+    .hero h1 { font-size: clamp(54px, 8.5vw, 124px); margin: 14px 0 20px; }
+    .hero h1 span { color: var(--blue); }
+    .hero p { font-size: 19px; max-width: 520px; margin: 0 0 24px; }
+    .hero .act { display: flex; gap: 12px; flex-wrap: wrap; }
+    .comp { position: relative; overflow: hidden; background: var(--card); }
+    .comp > i { position: absolute; display: block; }
+    .comp .c1 { width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--red); left: 8%; top: 12%; }
+    .comp .s1 { width: 38%; aspect-ratio: 1; background: var(--blue); right: 6%; bottom: 8%; }
+    .comp .t1 { width: 0; height: 0; border-left: 90px solid transparent; border-right: 90px solid transparent; border-bottom: 156px solid var(--yellow); right: 10%; top: 6%; }
+    .comp .l1 { left: 0; right: 0; top: 64%; height: 10px; background: var(--ink); }
+    .comp .l2 { top: 0; bottom: 0; left: 30%; width: 10px; background: var(--ink); }
+    .comp .c2 { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); left: 8%; top: 6%; }
+    .comp .num { position: absolute; left: calc(30% + 26px); bottom: 6%; font-family: "League Spartan"; font-weight: 900; font-size: 92px; line-height: 1; color: var(--ink); }
+    .comp .num small { display: block; font-size: 16px; letter-spacing: .14em; font-weight: 700; }
+
+    .bar { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; padding: 28px 0 18px; border-bottom: 3px solid var(--ink); }
+    .bar h2 { font-size: 46px; margin-right: auto; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); background: #fff; padding: 6px 12px; font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+    .chip.on { background: var(--ink); color: #fff; }
+    .job { display: grid; grid-template-columns: 50px 1.6fr 1fr 1fr 150px 160px; gap: 18px; align-items: center; padding: 22px 0; border-bottom: 3px solid var(--ink); cursor: pointer; }
+    .job:hover { background: var(--card); }
+    .job:hover .go { background: var(--red); border-color: var(--red); color: #fff; }
+    .job .sh { display: flex; justify-content: center; }
+    .job h3 { font-size: 28px; }
+    .job .k { display: flex; align-items: center; gap: 6px; font-size: 15px; }
+    .job .k .ico { width: 16px; height: 16px; }
+    .job .dl b { display: block; font-family: "League Spartan"; font-size: 22px; }
+    .job .go { border: 3px solid var(--ink); padding: 10px 14px; font-family: "League Spartan"; font-weight: 700; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+    .kosong { padding: 40px 0; font-size: 18px; }
+
+    /* Detail lowongan */
+    .det { display: grid; grid-template-columns: 1fr 1.05fr; border: 3px solid var(--ink); margin: 34px 0; background: var(--card); }
+    .det > div { padding: 30px; }
+    .det > div + div { border-left: 3px solid var(--ink); background: #fff; }
+    .det h2 { font-size: clamp(36px, 4.4vw, 56px); margin: 10px 0 14px; }
+    .det ul { list-style: none; padding: 0; margin: 10px 0 0; }
+    .det li { position: relative; padding: 6px 0 6px 26px; border-bottom: 1px solid var(--soft); }
+    .det li::before { content: ''; position: absolute; left: 0; top: 13px; width: 11px; height: 11px; background: var(--red); }
+    .det li:nth-child(3n+2)::before { background: var(--blue); border-radius: 50%; }
+    .det li:nth-child(3n)::before { background: var(--yellow); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); margin: 18px 0; }
+    .facts div { padding: 10px 12px; border-bottom: 2px solid var(--ink); }
+    .facts div:nth-child(odd) { border-right: 2px solid var(--ink); }
+    .facts div:nth-last-child(-n+2) { border-bottom: 0; }
+    .facts small { display: block; font-family: "League Spartan"; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; color: var(--muted); }
+    .facts b { font-size: 16px; }
+    .yn { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--soft); }
+    .yn .sw { display: flex; border: 2px solid var(--ink); }
+    .yn .sw button { border: 0; background: #fff; padding: 6px 14px; font-family: "League Spartan"; font-weight: 700; }
+    .yn .sw button + button { border-left: 2px solid var(--ink); }
+    .yn .sw button.on { background: var(--ink); color: #fff; }
+    .hp { position: absolute; left: -9999px; }
+    .sukses { border: 3px solid var(--ink); background: var(--yellow); padding: 24px; display: grid; gap: 10px; }
+    .sukses .kode { font-family: "League Spartan"; font-weight: 900; font-size: 48px; letter-spacing: .04em; }
+
+    /* Cek status */
+    .cek { display: grid; grid-template-columns: 1fr 1.4fr; border: 3px solid var(--ink); margin: 50px 0 60px; }
+    .cek > div { padding: 30px; }
+    .cek > div:first-child { background: var(--blue); color: #fff; }
+    .cek > div:first-child h2 { font-size: 46px; }
+    .cek > div:first-child .input { border-color: #fff; }
+    .cek > div + div { border-left: 3px solid var(--ink); background: var(--card); }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 18px; }
+    .stp { border-top: 6px solid var(--soft); padding-top: 12px; }
+    .stp b { font-family: "League Spartan"; text-transform: uppercase; font-size: 15px; display: block; }
+    .stp small { color: var(--muted); font-size: 13px; }
+    .stp.done { border-top-color: var(--ink); }
+    .stp.now { border-top-color: var(--red); }
+    .stp.now b { color: var(--red); }
+    footer { background: var(--ink); color: #fff; padding: 34px 0; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    footer h3 { font-size: 30px; }
+    footer a { color: var(--yellow); }
+    @media (max-width: 1000px) {
+      .job { grid-template-columns: 40px 1fr auto; row-gap: 8px; }
+      .job .k, .job .dl { grid-column: 2 / -1; }
+      .job .go { grid-column: 2 / -1; }
+      .det, .cek { grid-template-columns: 1fr; }
+      .det > div + div, .cek > div + div { border-left: 0; border-top: 3px solid var(--ink); }
+    }
+    @media (max-width: 760px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero .txt { border-right: 0; padding: 40px 0 34px; }
+      .comp { height: 280px; border-top: 3px solid var(--ink); margin: 0 -16px; }
+      .comp .t1 { border-left-width: 54px; border-right-width: 54px; border-bottom-width: 94px; }
+      .comp .num { font-size: 64px; }
+      nav.top .links { display: none; }
+      .steps { grid-template-columns: 1fr; gap: 10px; }
+      .stp { border-top: 0; border-left: 6px solid var(--soft); padding: 2px 0 2px 12px; }
+      .stp.done { border-left-color: var(--ink); } .stp.now { border-left-color: var(--red); }
+      .det > div, .cek > div { padding: 20px; }
+      .bar h2 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top"><div class="wrap">
+    <div class="brand"><span class="m"><i class="shape c" style="width:16px;height:16px"></i><i class="shape s" style="width:16px;height:16px"></i><i class="shape t"></i></span><span id="pt">Karier</span></div>
+    <div class="links"><a href="#lowongan">Lowongan</a><a href="#cek">Cek status</a></div>
+  </div></nav>
+
+  <section class="hero"><div class="wrap">
+    <div class="txt">
+      <div class="eyebrow" id="eyebrow">Karier</div>
+      <h1>Kerja<br>bareng <span>kami.</span></h1>
+      <p id="tagline"></p>
+      <div class="act"><a class="btn r" href="#lowongan">Lihat lowongan</a><a class="btn line" href="#cek">Cek status lamaran</a></div>
+    </div>
+    <div class="comp"><i class="c1"></i><i class="t1"></i><i class="s1"></i><i class="l1"></i><i class="l2"></i><i class="c2"></i><div class="num" id="jml">0<small>posisi dibuka</small></div></div>
+  </div></section>
+
+  <div class="wrap" id="lowongan">
+    <div class="bar">
+      <h2>Lowongan</h2>
+      <label class="field" style="width:280px"><span>Cari posisi</span><input class="input" id="q" placeholder="misal: designer"></label>
+      <label class="field" style="width:180px"><span>Tipe</span><select class="input" id="tipe"><option value="">Semua</option><option>Full-time</option><option>Kontrak</option><option>Magang</option><option>Paruh waktu</option></select></label>
+    </div>
+    <div class="chips" id="divisi"></div>
+    <div id="list" style="border-top:3px solid var(--ink)"></div>
+    <div id="detail"></div>
+
+    <div class="cek" id="cek">
+      <div>
+        <h2>Cek status lamaran</h2>
+        <p>Masukkan kode lamaran dan email yang kamu pakai saat melamar.</p>
+        <form id="fCek" style="display:grid;gap:14px">
+          <label class="field"><span>Kode lamaran</span><input class="input" name="id" placeholder="LM-XXXXX" required style="text-transform:uppercase;color:var(--ink)"></label>
+          <label class="field"><span>Email</span><input class="input" name="email" type="email" required style="color:var(--ink)"></label>
+          <button class="btn y" id="btnCek">Cek sekarang</button>
+        </form>
+      </div>
+      <div id="hasilCek"><h3 style="font-size:26px">Tahapan seleksi</h3><div class="steps" id="stepsKosong"></div><p class="muted" style="margin-top:18px">Setiap lamaran dibaca langsung oleh tim kami. Biasanya kamu akan mendengar kabar dalam 7 hari kerja.</p></div>
+    </div>
+  </div>
+
+  <footer><div class="wrap"><h3 id="fPt"></h3><div id="fInfo"></div></div></footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    var K = null, DIV = '', TAHAP = ['Masuk', 'Screening', 'Interview', 'Penawaran', 'Diterima'];
+    var KET = { Masuk: 'Lamaran diterima', Screening: 'CV sedang ditinjau', Interview: 'Wawancara', Penawaran: 'Tawaran kerja', Diterima: 'Selamat bergabung' };
+    $('#stepsKosong').innerHTML = TAHAP.map(function (t) { return '<div class="stp"><b>' + t + '</b><small>' + KET[t] + '</small></div>'; }).join('');
+
+    rpc('getKarier').then(function (d) {
+      K = d;
+      $('#pt').textContent = d.perusahaan; $('#fPt').textContent = d.perusahaan; $('#eyebrow').textContent = 'Karier di ' + d.perusahaan; $('#tagline').textContent = d.tagline + ' Berbasis di ' + d.kota + '.';
+      $('#jml').innerHTML = d.lowongan.length + '<small>posisi dibuka</small>';
+      $('#fInfo').innerHTML = 'Pertanyaan seputar lowongan: <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>' + (d.wa ? ' &middot; <a target="_blank" href="https://wa.me/' + esc(d.wa) + '">WhatsApp HR</a>' : '');
+      document.title = 'Karier · ' + d.perusahaan;
+      $('#divisi').innerHTML = '<button class="chip on" data-d="">Semua divisi</button>' + d.divisi.map(function (v, i) { return '<button class="chip" data-d="' + esc(v) + '">' + bentuk(i, 12) + esc(v) + '</button>'; }).join('');
+      daftar();
+    }).catch(function (e) { toast(e.message, true); });
+
+    function daftar() {
+      var q = $('#q').value.toLowerCase(), tp = $('#tipe').value;
+      var rows = K.lowongan.filter(function (l) { return (!DIV || l.divisi === DIV) && (!tp || l.tipe === tp) && (!q || (l.posisi + ' ' + l.divisi + ' ' + l.lokasi).toLowerCase().indexOf(q) >= 0); });
+      $('#list').innerHTML = rows.length ? rows.map(function (l) {
+        var sisa = sisaHari(K.hariIni, l.deadline), i = K.divisi.indexOf(l.divisi);
+        return '<div class="job" data-k="' + esc(l.kode) + '"><div class="sh">' + bentuk(i, 34) + '</div><div><h3>' + esc(l.posisi) + '</h3><span class="muted">' + esc(l.divisi) + '</span></div>' +
+          '<div class="k">' + IK.pin + esc(l.lokasi) + '</div><div class="k">' + IK.brief + esc(l.tipe) + (l.gaji ? '<br>' + juta(l.gaji.min) + ' - ' + juta(l.gaji.max) : '') + '</div>' +
+          '<div class="dl">' + (sisa == null ? '<b>Terbuka</b>' : '<b>' + (sisa === 0 ? 'Hari ini' : sisa + ' hari') + '</b><span class="muted">sisa waktu</span>') + '</div><div class="go">Lihat' + IK.arrow + '</div></div>';
+      }).join('') : '<div class="kosong">Belum ada lowongan yang cocok. Coba filter lain.</div>';
+    }
+    $('#q').oninput = daftar; $('#tipe').onchange = daftar;
+    $('#divisi').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; DIV = b.dataset.d; $$('#divisi .chip').forEach(function (x) { x.classList.toggle('on', x === b); }); daftar(); });
+    $('#list').addEventListener('click', function (e) { var j = e.target.closest('.job'); if (j) detail(j.dataset.k); });
+
+    function detail(kode) {
+      var l = K.lowongan.filter(function (x) { return x.kode === kode; })[0], i = K.divisi.indexOf(l.divisi);
+      $('#detail').innerHTML = '<div class="det"><div><div style="display:flex;gap:10px;align-items:center">' + bentuk(i, 22) + '<span class="tag k">' + esc(l.divisi) + '</span><span class="tag">' + esc(l.tipe) + '</span></div>' +
+        '<h2>' + esc(l.posisi) + '</h2><p style="font-size:17px;margin:0">' + esc(l.deskripsi) + '</p>' +
+        '<div class="facts"><div><small>Lokasi</small><b>' + esc(l.lokasi) + '</b></div><div><small>Gaji</small><b>' + (l.gaji ? rupiah(l.gaji.min) + ' - ' + rupiah(l.gaji.max) : 'Dibahas saat interview') + '</b></div>' +
+        '<div><small>Pendidikan min.</small><b>' + esc(l.pendidikan) + '</b></div><div><small>Pengalaman min.</small><b>' + (l.pengalaman ? l.pengalaman + ' tahun' : 'Fresh graduate boleh') + '</b></div>' +
+        '<div><small>Kebutuhan</small><b>' + l.kuota + ' orang</b></div><div><small>Batas lamar</small><b>' + (l.deadline ? esc(tglHari(l.deadline)) : '-') + '</b></div></div>' +
+        '<h3 style="font-size:22px">Yang kami cari</h3><ul>' + l.kualifikasi.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div>' +
+        '<div id="formBox"><h3 style="font-size:30px;margin-bottom:16px">Lamar posisi ini</h3><form id="fLamar" style="display:grid;gap:14px" autocomplete="on">' +
+        '<label class="hp">Situs <input name="situs" tabindex="-1"></label>' +
+        '<label class="field"><span>Nama lengkap</span><input class="input" name="nama" required maxlength="60" autocomplete="name"></label>' +
+        '<div class="grid2"><label class="field"><span>Email</span><input class="input" type="email" name="email" required autocomplete="email"></label><label class="field"><span>WhatsApp</span><input class="input" name="hp" required inputmode="tel" placeholder="08xx" autocomplete="tel"></label></div>' +
+        '<div class="grid2"><label class="field"><span>Kota domisili</span><input class="input" name="kota" required></label><label class="field"><span>Pendidikan terakhir</span><select class="input" name="pendidikan" required><option value="">Pilih</option>' + K.pendidikan.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join('') + '</select></label></div>' +
+        '<div class="grid2"><label class="field"><span>Pengalaman kerja (tahun)</span><input class="input" type="number" name="pengalaman" min="0" max="45" step="0.5" value="0" required></label><label class="field"><span>Ekspektasi gaji / bulan</span><input class="input" type="number" name="gaji" min="0" step="250000" placeholder="8000000"></label></div>' +
+        '<label class="field"><span>Link CV (Google Drive / Dropbox / LinkedIn)</span><input class="input" type="url" name="cv" required placeholder="https://drive.google.com/..."></label>' +
+        '<label class="field"><span>Link portofolio (opsional)</span><input class="input" type="url" name="porto" placeholder="https://..."></label>' +
+        (l.pertanyaan.length ? '<div class="field"><span>Pertanyaan singkat</span>' + l.pertanyaan.map(function (q, n) { return '<div class="yn" data-n="' + n + '"><span>' + esc(q) + '</span><div class="sw"><button type="button" data-v="YA">Ya</button><button type="button" data-v="TIDAK">Tidak</button></div></div>'; }).join('') + '</div>' : '') +
+        '<label class="field"><span>Kenapa kamu cocok di posisi ini?</span><textarea class="input" name="motivasi" required maxlength="1500" placeholder="Ceritakan pengalaman atau proyek yang relevan..."></textarea></label>' +
+        '<label class="field"><span>Tahu lowongan ini dari</span><select class="input" name="sumber">' + K.sumber.map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
+        '<button class="btn r" id="btnLamar">Kirim lamaran' + IK.arrow + '</button><div class="muted" style="font-size:13px">Data kamu hanya dibaca tim HR ' + esc(K.perusahaan) + ' untuk proses rekrutmen.</div></form></div></div>';
+      $$('.yn .sw button').forEach(function (b) { b.onclick = function () { $$('button', b.parentNode).forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+      $('#fLamar').addEventListener('submit', function (e) {
+        e.preventDefault(); var f = e.target, b = $('#btnLamar'), d = { lowongan: l.kode };
+        ['situs', 'nama', 'email', 'hp', 'kota', 'pendidikan', 'pengalaman', 'gaji', 'cv', 'porto', 'motivasi', 'sumber'].forEach(function (n) { d[n] = f[n].value; });
+        d.jawaban = $$('.yn').map(function (y) { var on = $('.on', y); return on ? on.dataset.v : ''; });
+        b.disabled = true;
+        rpc('lamar', d).then(function (r) {
+          try { localStorage.setItem('lamaran', JSON.stringify({ id: r.id, email: r.email })); } catch (x) {}
+          $('#formBox').innerHTML = '<div class="sukses"><h3 style="font-size:30px">Lamaran terkirim!</h3><div>Terima kasih, ' + esc(r.nama) + '. Lamaranmu untuk <b>' + esc(r.posisi) + '</b> sudah kami terima.</div><div class="sp" style="text-transform:uppercase;font-weight:700;letter-spacing:.1em">Kode lamaran</div><div class="kode">' + esc(r.id) + '</div><div>Simpan kode ini untuk cek status bersama email <b>' + esc(r.email) + '</b>.</div><a class="btn" href="#cek">Cek status</a></div>';
+          $('#fCek').id.value = r.id; $('#fCek').email.value = r.email;
+        }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+      });
+      $('#detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    $('#fCek').addEventListener('submit', function (e) {
+      e.preventDefault(); var f = e.target, b = $('#btnCek'); b.disabled = true;
+      rpc('cekLamaran', f.id.value, f.email.value).then(function (r) {
+        var waktu = {}; r.riwayat.forEach(function (x) { waktu[x.tahap] = x.waktu; });
+        var ditolak = r.tahap === 'Ditolak';
+        $('#hasilCek').innerHTML = '<div class="muted sp" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700">' + esc(r.id) + '</div><h3 style="font-size:30px;margin:6px 0">' + esc(r.posisi) + '</h3><div>' + esc(r.nama) + ' &middot; melamar ' + esc(tgl(r.masuk)) + '</div>' +
+          (ditolak ? '<div class="sukses" style="background:#fff;margin-top:18px"><b>Terima kasih sudah melamar.</b> Untuk posisi ini kami melanjutkan dengan kandidat lain. Data kamu kami simpan untuk lowongan berikutnya yang sesuai.</div>' :
+            '<div class="steps">' + TAHAP.map(function (t, i) { return '<div class="stp ' + (i < r.urutan ? 'done' : i === r.urutan ? 'now' : '') + '"><b>' + t + '</b><small>' + (waktu[t] ? esc(tgl(waktu[t])) : KET[t]) + '</small></div>'; }).join('') + '</div>' +
+            (r.jadwal ? '<div class="sukses" style="margin-top:18px"><b>Jadwal interview</b><div style="font-size:20px" class="sp">' + esc(tglHari(r.jadwal.slice(0, 16))) + '</div><div>' + esc(r.jadwal.split('|')[1] || '') + '</div></div>' : ''));
+      }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+    });
+    try { var lm = JSON.parse(localStorage.getItem('lamaran') || 'null'); if (lm) { $('#fCek').id.value = lm.id; $('#fCek').email.value = lm.email; } } catch (x) {}
+  </script>
+</body>
+</html>
